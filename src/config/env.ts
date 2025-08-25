@@ -24,7 +24,7 @@ const testSchema = z.object({
   ...baseSchema,
   DATABASE_URL: z
     .string()
-    .default("postgresql://shophub:shophub@localhost:5432/test?schema=public"),
+    .default("mysql://shophub:shophub@localhost:3306/test"),
   JWT_ACCESS_SECRET: z.string().default("test_access_secret_1234567890"),
   JWT_REFRESH_SECRET: z.string().default("test_refresh_secret_1234567890"),
 });
