@@ -6,16 +6,20 @@ import { AppError } from "../../common/errors/AppError";
 
 // Simple local validate middleware (could be shared)
 function validate(schema: z.ZodSchema<any>) {
-	return (req: any, _res: any, next: any) => {
-		const parsed = schema.safeParse(req.body);
-		if (!parsed.success) {
-			return next(
-				new AppError("Validation error", 400, parsed.error.flatten().fieldErrors)
-			);
-		}
-		req.body = parsed.data;
-		next();
-	};
+  return (req: any, _res: any, next: any) => {
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
+      return next(
+        new AppError(
+          "Validation error",
+          400,
+          parsed.error.flatten().fieldErrors
+        )
+      );
+    }
+    req.body = parsed.data;
+    next();
+  };
 }
 
 import type { Router as ExpressRouter } from "express";
